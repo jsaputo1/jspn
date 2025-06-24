@@ -47,3 +47,10 @@
 // @import "bootstrap/scss/placeholders"; 
 
 @import "global";
+
+// Components
+@import "components/header";
+@import "components/footer";
+
+// Pages
+@import "pages/news";
