@@ -1,0 +1,16 @@
+body {
+    background-color: $primary;
+    font-family: $font-family-base;
+}
+
+p, span, div {
+    font-family: inherit;
+    font-size: $font-size-sm;
+    color: $body-color;
+}
+
+h1, h2, h3, h4, h5, h6 {    
+    font-family: $headings-font-family;
+    font-weight: $headings-font-weight;
+    color: $headings-color;
+}
