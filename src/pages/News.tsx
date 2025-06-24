@@ -23,11 +23,19 @@ const News: React.FC = () => {
   const [articles, setArticles] = useState<NewsArticle[]>([])
   const [loading, setLoading] = useState(true)
 
+  const apiUrls: Record<string, string> = {
+    mlb: 'http://site.api.espn.com/apis/site/v2/sports/baseball/mlb/news',
+    nfl: 'http://site.api.espn.com/apis/site/v2/sports/football/nfl/news',
+    nhl: 'http://site.api.espn.com/apis/site/v2/sports/hockey/nhl/news',
+    nba: 'http://site.api.espn.com/apis/site/v2/sports/basketball/nba/news',
+  }
+  const apiUrl = apiUrls[sport ?? 'mlb']
+
   useEffect(() => {
     const fetchNews = async () => {
       setLoading(true)
       try {
-        const response = await fetch('http://site.api.espn.com/apis/site/v2/sports/baseball/mlb/news')
+        const response = await fetch(apiUrl)
         const data = await response.json()
         console.log(data)
         setArticles(data.articles || [])
@@ -47,7 +55,7 @@ const News: React.FC = () => {
 
   return (
     <div>
-      <h1>MLB News</h1>
+      <h1>{ sport?.toUpperCase() } News</h1>
       {articles.map((article) => {
         return (
           <div key={article.id} className='d-flex flex-column gap-2 my-4'>
