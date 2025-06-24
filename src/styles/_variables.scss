@@ -6,7 +6,7 @@
 
 // Color overrides
 $primary: #2b2c2d;
-$secondary: #dd0000;
+$secondary: #b40000;;
 $black: #000;
 $white: #fff;
 $yellow: #ffc107;
@@ -74,9 +74,9 @@ $spacers: (
 $container-max-widths: (
     sm: 540px,
     md: 720px,
-    lg: 960px,
-    xl: 1140px,
-    xxl: 1320px
+    lg: 767px,
+    xl: 767px,
+    xxl: 767px,
 );
 
 // Button overrides
