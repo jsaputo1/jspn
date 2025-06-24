@@ -10,6 +10,7 @@ const App: React.FC = () => {
       <BrowserRouter>
         <Header />
         <Routes>
+          <Route path="/news/:sport" element={<News />} />
           <Route path="/news" element={<News />} />
           <Route path="/scores" element={<Scores />} />
           <Route path="/" element={<News />} />
