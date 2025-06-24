@@ -1,16 +1,33 @@
 body {
     background-color: $primary;
     font-family: $font-family-base;
+    padding-top: 55px;
 }
 
-p, span, div {
+p,
+span,
+div {
     font-family: inherit;
     font-size: $font-size-sm;
     color: $body-color;
 }
 
-h1, h2, h3, h4, h5, h6 {    
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
     font-family: $headings-font-family;
     font-weight: $headings-font-weight;
     color: $headings-color;
+}
+
+.span-page {
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
 }
