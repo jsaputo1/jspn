@@ -15,16 +15,16 @@ const Header: React.FC = () => {
   return (
     <header className="header fixed-top mb-3 mt-0">
       <div className='container'>
-        <div className="d-flex justify-content-between py-3 me-md-6 me-4">
-          <Link to="/">
-            <img src="../public/images/logo.png" alt="JSPN Logo" />
-          </Link>
+        <div className="header-row d-flex align-items-center justify-content-start py-0 gap-7">
+          <h2 className="logo-header">
+            <Link to="/">JSPN</Link>
+          </h2>
           <nav className='d-flex justify-content-center gap-4'>
             {LEAGUES.map(({ path, label }) => (
               <Link
                 key={path}
                 to={path}
-                className={pathname === path ? 'fw-bold' : ''}
+                className={pathname === path ? 'fw-bold text-decoration-underline text-white' : ''}
               >
                 {label}
               </Link>
