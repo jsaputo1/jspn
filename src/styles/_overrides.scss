@@ -10,6 +10,7 @@ $white: #fff;
 $yellow: #ffc107;
 $darkRed: #b40000;
 $red: #d00;
+$grey: #edeef0;
 $primary: #2b2c2d;
 $secondary: $darkRed;
 $dark: $primary;
@@ -22,6 +23,8 @@ $theme-colors: (
     "dark": $dark,
     "black": $black,
     "white": $white,
+    "grey": $grey,
+    "red": $red,
 );
 
 // Typography overrides
