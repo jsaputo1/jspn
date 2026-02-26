@@ -5,13 +5,15 @@
 // $primary: #your-color;
 
 // Color overrides
-$primary: #2b2c2d;
-$secondary: #b40000;
 $black: #000;
 $white: #fff;
 $yellow: #ffc107;
-$light: $white;
+$darkRed: #b40000;
+$red: #d00;
+$primary: #2b2c2d;
+$secondary: $darkRed;
 $dark: $primary;
+$light: $white;
 
 $theme-colors: (
     "primary": $primary,
