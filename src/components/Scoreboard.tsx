@@ -16,13 +16,13 @@ interface Event {
     status?: {
       displayClock?: string
       period?: number
-      type?: { completed?: boolean; shortDetail?: string }
+      type?: { completed?: boolean; state?: string; shortDetail?: string }
     }
   }>
   status?: {
     displayClock?: string
     period?: number
-    type?: { completed?: boolean; shortDetail?: string }
+    type?: { completed?: boolean; state?: string; shortDetail?: string }
   }
 }
 
@@ -40,7 +40,7 @@ const getPeriodLabel = (period?: number) => {
 
 const Scoreboard: React.FC<ScoreboardProps> = ({ leagueName, leagueLogo, events }) => {
   return (
-    <div className="scoreboard bg-light px-3 py-4 rounded-3">
+    <div className="scoreboard bg-light px-3 py-4 rounded-4">
       <div className="d-flex align-items-center gap-2 mb-3 border-bottom border-grey pb-2">
         <img src={leagueLogo} alt={leagueName} width={40} height={40} />
         <div className="d-flex gap-1">
@@ -54,9 +54,12 @@ const Scoreboard: React.FC<ScoreboardProps> = ({ leagueName, leagueLogo, events 
           const competitors = comp?.competitors ?? []
           const status = comp?.status ?? event.status
           const isFinal = status?.type?.completed
+          const isScheduled = status?.type?.state === 'pre' || (!isFinal && !status?.displayClock && !status?.period)
           const timeDisplay = isFinal
             ? 'Final'
-            : `${status?.displayClock ?? ''} - ${getPeriodLabel(status?.period)}`.trim()
+            : isScheduled
+              ? (status?.type?.shortDetail)
+              : `${status?.displayClock ?? ''} - ${getPeriodLabel(status?.period)}`.trim()
           return (
             <div key={event.id} className="col card  border-bottom border-grey border-end">
               {competitors.map((c) => (
@@ -68,7 +71,7 @@ const Scoreboard: React.FC<ScoreboardProps> = ({ leagueName, leagueLogo, events 
                   <span className={c.winner ? 'fw-bold' : ''}>{c.score}</span>
                 </div>
               ))}
-              <div className={`mt-2 small fw-bold ${isFinal ? 'text-muted' : 'text-red'}`}>{timeDisplay}</div>
+              <div className={`mt-2 small fw-bold pb-2 ${isFinal || isScheduled ? 'text-muted' : 'text-red'}`}>{timeDisplay}</div>
             </div>
           )
         })}
