@@ -1,8 +1,7 @@
 import React from 'react'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
-import News from './pages/News.tsx'
-import Scores from './pages/Scores.tsx'
 import Header from './components/Layout/Header.tsx'
+import League from './pages/League.tsx'
 import Footer from './components/Layout/Footer.tsx'
 
 const App: React.FC = () => {
@@ -11,10 +10,8 @@ const App: React.FC = () => {
       <BrowserRouter>
         <Header />
         <Routes>
-          <Route path="/news/:sport" element={<News />} />
-          <Route path="/news" element={<News />} />
-          <Route path="/scores" element={<Scores />} />
-          <Route path="/" element={<News />} />
+          <Route path="/" element={<League />} />
+          <Route path="/:league" element={<League />} />
         </Routes>
         <Footer />
       </BrowserRouter>
