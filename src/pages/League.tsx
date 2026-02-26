@@ -87,7 +87,7 @@ const League: React.FC = () => {
       {loading ? (
         <p>Loading...</p>
       ) : (
-        <Scoreboard leagueName={leagueName} leagueLogo={leagueLogo} events={events} />
+        <Scoreboard leagueName={leagueName} leagueLogo={leagueLogo} events={events} date={scoreboard?.day?.date} />
       )}
     </div>
   )

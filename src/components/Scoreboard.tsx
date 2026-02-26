@@ -30,6 +30,17 @@ interface ScoreboardProps {
   leagueName: string
   leagueLogo: string
   events: Event[]
+  date?: string
+}
+
+const formatScoreboardDate = (dateStr?: string) => {
+  if (!dateStr) return ''
+  try {
+    const d = new Date(dateStr + 'T12:00:00')
+    return d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' })
+  } catch {
+    return ''
+  }
 }
 
 const getPeriodLabel = (period?: number) => {
@@ -38,14 +49,15 @@ const getPeriodLabel = (period?: number) => {
   return ordinals[period] || `${period}`
 }
 
-const Scoreboard: React.FC<ScoreboardProps> = ({ leagueName, leagueLogo, events }) => {
+const Scoreboard: React.FC<ScoreboardProps> = ({ leagueName, leagueLogo, events, date }) => {
   return (
     <div className="scoreboard bg-light px-3 py-4 rounded-4">
-      <div className="d-flex align-items-center gap-2 mb-3 border-bottom border-grey pb-2">
-        <img src={leagueLogo} alt={leagueName} width={40} height={40} />
-        <div className="d-flex gap-1">
-          <h1 className="fs-3 mb-0">{leagueName}</h1><h2 className='fs-3'> SCOREBOARD</h2>
+      <div className="d-flex align-items-center justify-content-between gap-2 mb-3 border-bottom border-grey pb-2 flex-wrap">
+        <div className="d-flex align-items-center gap-2">
+          <img src={leagueLogo} alt={leagueName} width={40} height={40} />
+          <h2 className="fs-3 mb-0">{leagueName} SCOREBOARD</h2>
         </div>
+        <h2 className="fs-3 mb-0">{formatScoreboardDate(date)}</h2>
       </div>
 
       <div className="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-3">
