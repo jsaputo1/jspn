@@ -6,15 +6,17 @@ import Footer from './components/Layout/Footer.tsx'
 
 const App: React.FC = () => {
   return (
-    <div className="container">
+    <div>
       <BrowserRouter>
-        <Header />
-        <Routes>
-          <Route path="/" element={<League />} />
-          <Route path="/:league" element={<League />} />
-        </Routes>
-        <Footer />
+        <div className="container">
+          <Header />
+          <Routes>
+            <Route path="/" element={<League />} />
+            <Route path="/:league" element={<League />} />
+          </Routes>
+        </div>
       </BrowserRouter>
+      <Footer />
     </div>
   )
 }
