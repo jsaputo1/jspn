@@ -1,11 +1,40 @@
 import React, { useState, useEffect } from 'react'
 import { useParams } from 'react-router-dom'
+import Scoreboard from '../components/Scoreboard'
 
 interface LeagueConfig {
   key: string
   label: string
   newsUrl: string
   scoreboardUrl: string
+}
+
+interface ScoreboardData {
+  leagues: Array<{
+    abbreviation: string
+    logos: Array<{ href: string }>
+  }>
+  day?: { date: string }
+  events: Array<{
+    id: string
+    competitions?: Array<{
+      competitors: Array<{
+        winner: boolean
+        score: string
+        team: { name: string; logo: string }
+      }>
+      status?: {
+        displayClock?: string
+        period?: number
+        type?: { completed?: boolean; shortDetail?: string }
+      }
+    }>
+    status?: {
+      displayClock?: string
+      period?: number
+      type?: { completed?: boolean; shortDetail?: string }
+    }
+  }>
 }
 
 const LEAGUES: LeagueConfig[] = [
@@ -19,31 +48,26 @@ const League: React.FC = () => {
   const { league } = useParams<{ league: string }>()
   const [loading, setLoading] = useState(true)
   const [news, setNews] = useState<unknown[]>([])
-  const [scores, setScores] = useState<unknown[]>([])
+  const [scoreboard, setScoreboard] = useState<ScoreboardData | null>(null)
 
-  const activeLeagues = LEAGUES.filter((l) => l.key === league)
+  const activeLeague = LEAGUES.find((l) => l.key === league)
 
   useEffect(() => {
     const fetchData = async () => {
       setLoading(true)
       try {
-        if (activeLeagues.length === 0) {
+        if (!activeLeague) {
           setLoading(false)
           return
         }
 
-        const newsPromises = activeLeagues.map((l) =>
-          fetch(l.newsUrl).then((r) => r.json())
-        )
-        const scorePromises = activeLeagues.map((l) =>
-          fetch(l.scoreboardUrl).then((r) => r.json())
-        )
+        const [newsRes, scoreRes] = await Promise.all([
+          fetch(activeLeague.newsUrl).then((r) => r.json()),
+          fetch(activeLeague.scoreboardUrl).then((r) => r.json()),
+        ])
 
-        const data = await Promise.all([...newsPromises, ...scorePromises])
-        console.log('News', data[0])
-        console.log('Scores', data[1])
-        setNews(data[0])
-        setScores(data[1])
+        setNews(newsRes)
+        setScoreboard(scoreRes)
       } catch (error) {
         console.error('Error fetching data:', error)
       } finally {
@@ -54,10 +78,17 @@ const League: React.FC = () => {
     fetchData()
   }, [league])
 
+  const leagueName = scoreboard?.leagues?.[0]?.abbreviation ?? ''
+  const leagueLogo = scoreboard?.leagues?.[0]?.logos?.[0]?.href ?? ''
+  const events = scoreboard?.events ?? []
+
   return (
     <div className="main">
-      {loading ? <p>Loading...</p> : <pre>{JSON.stringify(news.header, null, 2)}</pre>}
-      {loading ? <p>Loading...</p> : <pre>{JSON.stringify(scores.leagues[0].name, null, 2)}</pre>}
+      {loading ? (
+        <p>Loading...</p>
+      ) : (
+        <Scoreboard leagueName={leagueName} leagueLogo={leagueLogo} events={events} />
+      )}
     </div>
   )
 }

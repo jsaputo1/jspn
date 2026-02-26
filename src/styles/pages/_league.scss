@@ -1,0 +1,4 @@
+.league-container {
+  padding: $spacer;
+  padding-top: calc(#{$spacer} + 4rem); // Account for fixed header
+}

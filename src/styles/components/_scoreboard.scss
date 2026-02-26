@@ -1,0 +1,15 @@
+.scoreboard .row-cols-1 > .col:last-child {
+  border-inline-end: none !important;
+}
+
+@include media-breakpoint-between(sm, md) {
+  .scoreboard .row-cols-sm-2 > .col:nth-child(2n) {
+    border-inline-end: none !important;
+  }
+}
+
+@include media-breakpoint-up(md) {
+  .scoreboard .row-cols-md-3 > .col:nth-child(3n) {
+    border-inline-end: none !important;
+  }
+}
