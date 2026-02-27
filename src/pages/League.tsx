@@ -1,12 +1,39 @@
 import React, { useState, useEffect } from 'react'
 import { useParams } from 'react-router-dom'
 import Scoreboard from '../components/Scoreboard'
+import FeaturedArticle from '../components/FeaturedArticle'
 
 interface LeagueConfig {
   key: string
   label: string
   newsUrl: string
   scoreboardUrl: string
+}
+
+interface ArticleImage {
+  url: string
+  alt?: string
+}
+
+interface ArticleLink {
+  href: string
+}
+
+interface ArticleLinks {
+  web?: ArticleLink
+}
+
+interface Article {
+  headline: string
+  description: string
+  published: string
+  images?: ArticleImage[]
+  byline?: string
+  links?: ArticleLinks
+}
+
+interface NewsResponse {
+  articles?: Article[]
 }
 
 interface ScoreboardData {
@@ -47,7 +74,7 @@ const LEAGUES: LeagueConfig[] = [
 const League: React.FC = () => {
   const { league } = useParams<{ league: string }>()
   const [loading, setLoading] = useState(true)
-  const [news, setNews] = useState<unknown[]>([])
+  const [news, setNews] = useState<NewsResponse | null>(null)
   const [scoreboard, setScoreboard] = useState<ScoreboardData | null>(null)
 
   const activeLeague = LEAGUES.find((l) => l.key === league)
@@ -81,13 +108,28 @@ const League: React.FC = () => {
   const leagueName = scoreboard?.leagues?.[0]?.abbreviation ?? ''
   const leagueLogo = scoreboard?.leagues?.[0]?.logos?.[0]?.href ?? ''
   const events = scoreboard?.events ?? []
+  const featuredArticle = news?.articles?.[0]
 
   return (
     <div className="main">
       {loading ? (
         <p>Loading...</p>
       ) : (
-        <Scoreboard leagueName={leagueName} leagueLogo={leagueLogo} events={events} date={scoreboard?.day?.date} />
+        <>
+          {featuredArticle && (
+            <div className="mb-4">
+              <FeaturedArticle article={featuredArticle}
+                leagueName={leagueName}
+                leagueLogo={leagueLogo} />
+            </div>
+          )}
+          <Scoreboard
+            leagueName={leagueName}
+            leagueLogo={leagueLogo}
+            events={events}
+            date={scoreboard?.day?.date}
+          />
+        </>
       )}
     </div>
   )
